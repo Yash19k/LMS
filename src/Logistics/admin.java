@@ -26,7 +26,7 @@ public class admin {
         System.out.println("3.View Customer");
         System.out.println("4.Manage Deliveries");
         System.out.println("5.View Report ");
-        System.out.println("6.Manage Admin   Details");
+        System.out.println("6.Manage Admin Details");
         System.out.println("7.Back");
         System.out.print("Enter your choice : ");
         String choice = sc.nextLine();
@@ -84,9 +84,13 @@ public class admin {
                     while (true) {
                         System.out.print("Enter Registration Number : ");
                         reg = sc.nextLine().trim();
-                        if (reg.length() == 10) break;
-                        else System.out.println("Registration number must be valid.");
-                    }
+                        if (reg.length() == 10) {
+                            break;
+                        }
+                        else {
+                            System.out.println("Registration number must be valid.");
+                        }
+                        }
                     while (true) {
                         System.out.print("Enter Company Name : ");
                         cname = sc.nextLine().trim();
@@ -242,10 +246,9 @@ public class admin {
         System.out.println("2.Delete driver details");
         System.out.println("3.View driver details");
         System.out.println("4.Back");
-        int dChoice = sc.nextInt();
-        sc.nextLine();
+        String dChoice = sc.nextLine();
         switch (dChoice) {
-            case 1: {
+            case "1": {
                 String fname, lname, mobile, gender, lnumber;
                 int age=0;
                 while (true) {
@@ -326,14 +329,13 @@ public class admin {
                     System.out.println("2. Female");
                     System.out.print("Enter Choice: ");
 
-                    int choice = sc.nextInt();
-                    sc.nextLine();
+                    String choice = sc.nextLine();
 
                     switch (choice) {
-                        case 1:
+                        case "1":
                             gender = "Male";
                             break;
-                        case 2:
+                        case "2":
                             gender = "Female";
                             break;
                         default:
@@ -389,7 +391,7 @@ public class admin {
                 Driver();
                 break;
             }
-            case 2: {
+            case "2": {
                 System.out.print("1.Enter driver license number : ");
                 String lnum = sc.nextLine();
                 String delete = "delete from driver where licenseNumber=?";
@@ -404,7 +406,7 @@ public class admin {
                 Driver();
                 break;
             }
-            case 3: {
+            case "3": {
                 ResultSet rs = con.createStatement().executeQuery("SELECT * FROM Driver");
                 System.out.printf("%-5s %-15s %-15s %-15s %-10s %-5s\n",
                         "ID", "First Name", "Last Name", "Mobile", "Gender", "Age");
@@ -423,7 +425,7 @@ public class admin {
                 Driver();
                 break;
             }
-            case 4: {
+            case "4": {
                 menu();
                 break;
             }
@@ -490,7 +492,7 @@ public class admin {
         if (choice.equalsIgnoreCase("2")) {
             String username = "";
             while (true) {
-                System.out.println("Enter Admin User Name : ");
+                System.out.println("Enter Admin Id : ");
                 username = sc.nextLine();
                 if (username.length() == 0) {
                     System.out.println("Username cannot be empty");
@@ -498,7 +500,7 @@ public class admin {
                     break;
                 }
             }
-            String delete = "Delete from admin where username=? ";
+            String delete = "Delete from admin where aID=? ";
             PreparedStatement ps = con.prepareStatement(delete);
             ps.setString(1, username);
             int r = ps.executeUpdate();
@@ -547,10 +549,9 @@ public class admin {
         System.out.println("2.View Pending deliveries");
         System.out.println("3.View all Deliveries");
         System.out.println("4.Back");
-        int dChoice = sc.nextInt();
-        sc.nextLine();
+        String  dChoice = sc.nextLine();
         switch (dChoice) {
-            case 1: {
+            case "1": {
                 ResultSet rs = con.createStatement().executeQuery("Select * from booking");
                 CustomQueue cqN = new CustomQueue();
                 CustomQueue cqE = new CustomQueue();
@@ -612,7 +613,7 @@ public class admin {
                 manageDeliveries();
                 break;
             }
-            case 2: {
+            case "2": {
                 String view = "Select * from booking where status='pending'";
                 ResultSet rs = con.createStatement().executeQuery(view);
                 while (rs.next()) {
@@ -630,7 +631,7 @@ public class admin {
                 manageDeliveries();
                 break;
             }
-            case 3: {
+            case "3": {
                 String select = "Select * from booking";
                 ResultSet rs = con.createStatement().executeQuery(select);
 
@@ -652,7 +653,7 @@ public class admin {
                 manageDeliveries();
                 break;
             }
-            case 4: {
+            case "4": {
                 menu();
                 break;
             }

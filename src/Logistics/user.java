@@ -3,7 +3,6 @@ import java.io.*;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.time.*;
-import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.sql.*;
 import org.json.*;
@@ -123,10 +122,21 @@ public class user {
             break;
         }
 
-
-        System.out.print("Enter Weight (in kilograms)");
-        String w=sc.nextLine();
-        double weight=Double.parseDouble(w);
+        double weight=0;
+        while (true) {
+            System.out.print("Enter Weight (in kilograms): ");
+            String input = sc.nextLine().trim();
+            try {
+                weight = Double.parseDouble(input);
+                if (weight > 0 && weight <= 10000) {
+                    break;
+                } else {
+                    System.out.println("Invalid weight. Please enter a value greater than 0 and less than 10,000.");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Please enter a valid numeric value.");
+            }
+        }
         double distance = getDistanceInKm(pLocation, dLocation, "AIzaSyDzjN-ADp_DyF9crTyZjR-mp6ZQ7m3ryfk");
         double fare = getFare(weight, distance);
         if (dType.equalsIgnoreCase("Express")) {
@@ -440,7 +450,7 @@ public class user {
                         else System.out.print("Mobile number must be exactly 10 digits.");
                     } catch (InputMismatchException e) {
                         System.out.println("Invalid mobile number.");
-                        sc.next(); // Clear invalid input
+                        sc.next();
                     }
                 }
                 String update="update user set mobileNumber=? where email=?";

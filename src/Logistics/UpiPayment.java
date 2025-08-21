@@ -10,10 +10,10 @@ public class UpiPayment implements Payment {
 
     @Override
     public boolean pay(double amount) {
-        Scanner sc=new Scanner(System.in);
+        Scanner sc = new Scanner(System.in);
         String upiId = "";
         while (true) {
-            System.out.println("Enter your UPI ID ");
+            System.out.println("Enter your UPI ID (example: name@upi):");
             upiId = sc.nextLine();
 
             if (upiId.contains("@") && upiId.length() > 5) {
@@ -23,11 +23,18 @@ public class UpiPayment implements Payment {
                 System.out.println("Invalid UPI ID! Try again.");
             }
         }
+
+
         Random rand = new Random();
         int otp = 1000 + rand.nextInt(9000);
         System.out.println("Your OTP is: " + otp);
-        while (true) {
-            System.out.println("Enter the 4-digit OTP:");
+
+
+        int attempts = 3;
+        boolean success = false;
+
+        while (attempts > 0) {
+            System.out.println("Enter the 4-digit OTP (Attempts left: " + attempts + "):");
             String userOtp = sc.nextLine();
 
             if (userOtp.length() == 4) {
@@ -41,19 +48,27 @@ public class UpiPayment implements Payment {
 
                 if (isValid) {
                     if (Integer.parseInt(userOtp) == otp) {
+                        System.out.println("Payment Successful!");
+                        success = true;
                         break;
                     } else {
-                        System.out.println(" Wrong OTP! Try again.");
+                        System.out.println("Wrong OTP!");
+                        attempts--;
                     }
                 } else {
                     System.out.println("Invalid input! Enter only digits.");
+                    attempts--;
                 }
             } else {
                 System.out.println("OTP must be exactly 4 digits.");
+                attempts--;
             }
         }
 
-        System.out.println("Paid Rs." + amount + " using UPI: " + upiId);
-        return true;
+        if (!success) {
+            System.out.println("Payment Failed! Maximum attempts reached.");
+            return false;
+        }
+        return  true;
     }
 }

@@ -7,25 +7,19 @@ public class CardPayment implements Payment {
     @Override
     public boolean pay(double amount) {
         Scanner sc=new Scanner(System.in);
+
         while (true) {
-            System.out.println("Enter 16 Digit Card Number");
-            cardNumber = sc.nextLine();
-            if (cardNumber.length() == 16) {
-                boolean isValid = true;
-                for (int i = 0; i < cardNumber.length(); i++) {
-                    if (!Character.isDigit(cardNumber.charAt(i))) {
-                        isValid = false;
-                        break;
-                    }
-                }
-                if (isValid) {
+            System.out.print("Enter 16 Digit Card Number: ");
+            cardNumber = sc.nextLine().trim();
+            if (cardNumber.length() == 16 && cardNumber.chars().allMatch(Character::isDigit)) {
+                if (isValidLuhn(cardNumber)) {
                     System.out.println("Valid Card Number: " + cardNumber);
                     break;
                 } else {
-                    System.out.println("Invalid! Only digits are allowed.");
+                    System.out.println(" Invalid! Card number failed Luhn check.");
                 }
             } else {
-                System.out.println("Invalid! Card number must be exactly 16 digits.");
+                System.out.println("Invalid! Card number must be exactly 16 digits (0–9 only).");
             }
         }
         while (true) {
@@ -92,4 +86,23 @@ public class CardPayment implements Payment {
         System.out.println("Paid Rs." + amount + " using Card: " + cardNumber);
         return true;
     }
-}
+        public static boolean isValidLuhn(String cardNumber) {
+            int sum = 0;
+            boolean alternate = false;
+
+            for (int i = cardNumber.length() - 1; i >= 0; i--) {
+                int n = cardNumber.charAt(i) - '0';
+
+                if (alternate) {
+                    n *= 2;
+                    if (n > 9) {
+                        n -= 9;
+                    }
+                }
+                sum += n;
+                alternate = !alternate;
+            }
+            return (sum % 10 == 0);
+        }
+
+    }

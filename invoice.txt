@@ -22,3 +22,27 @@ Estimated Distance       : 1465.06 km
 Delivery Type            : Express
 Fare                     : ₹62049.72
 =================================
+Date                     : 2025-08-21
+Booking ID               : 848193
+Pickup Address           : LG CORNER
+Destination Address      : LJ UNIVERSITY
+Sender Name              : ABC
+Receiver Name            : XYZ
+Vehicle Type             : Truck
+Weight                   : 21.00 kg
+Estimated Distance       : 15.21 km
+Delivery Type            : Express
+Fare                     : ₹522.76
+=================================
+Date                     : 2025-08-21
+Booking ID               : 225125
+Pickup Address           : Ahmedabad
+Destination Address      : Baroda
+Sender Name              : ABC
+Receiver Name            : XYZ
+Vehicle Type             : Truck
+Weight                   : 20.00 kg
+Estimated Distance       : 109.69 km
+Delivery Type            : Express
+Fare                     : ₹1750.98
+=================================

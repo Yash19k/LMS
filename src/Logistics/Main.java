@@ -11,14 +11,13 @@ public class Main {
         Connection con = connection.getConnection();
         boolean flag1 = true;
         while (flag1) {
-
             System.out.println("Welcome to logistics management app");
             System.out.println("1.Admin Login");
             System.out.println("2.User Registration");
             System.out.println("3.User Login");
             System.out.println("4.Exit");
             System.out.print("Enter your choice : ");
-            String  n = sc.nextLine();
+            String  n = sc.nextLine().trim();
             switch (n) {
                 case "1" :{
                     System.out.print("Enter UserName :");

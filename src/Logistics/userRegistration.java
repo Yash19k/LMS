@@ -52,25 +52,29 @@ public class userRegistration {
                     System.out.println("Invalid mobile number.");
                 }
             }
-                System.out.print("Enter Age:");
-                try {
-                    age = sc.nextInt();
-                } catch (InputMismatchException e) {
-                    System.out.print("Invalid age.");
-                }
-
+            sc.nextLine();
+        while (true) {
+            System.out.print("Enter User Age : ");
+            String input = sc.nextLine().trim();
+            try {
+                age = Integer.parseInt(input);
+                break;
+            } catch (NumberFormatException e) {
+                System.out.println(" Invalid age. Enter a valid number.");
+            }
+        }
         while (true) {
             System.out.println("Enter Gender:");
             System.out.println("1. Male");
             System.out.println("2. Female");
             System.out.print("Enter Choice: ");
-            int choice = sc.nextInt();
+            String choice = sc.nextLine().trim();
 
             switch (choice) {
-                case 1:
+                case "1":
                     gender = "Male";
                     break;
-                case 2:
+                case "2":
                     gender = "Female";
                     break;
                 default:
@@ -100,15 +104,20 @@ public class userRegistration {
                 if (password.equals(confirmPassword)) break;
                 else System.out.print("Passwords do not match.");
             }
-            cs.setString(1, fname);
-            cs.setString(2, lname);
-            cs.setLong(3, mobile);
-            cs.setInt(5, age);
-            cs.setString(4, gender);
-            cs.setString(6, email);
-            cs.setString(7, password);
-            cs.execute();
-            System.out.println("User successfully registered!");
-
+            try {
+                cs.setString(1, fname);
+                cs.setString(2, lname);
+                cs.setLong(3, mobile);
+                cs.setInt(5, age);
+                cs.setString(4, gender);
+                cs.setString(6, email);
+                cs.setString(7, password);
+                cs.execute();
+                System.out.println("User successfully registered!");
+            }
+            catch(SQLException e) {
+                System.out.println(e.getMessage());
+            }
         }
-    }
+        }
+
