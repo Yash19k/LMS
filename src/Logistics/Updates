@@ -1,0 +1,6 @@
+//todo <--- updates search
+1. Add colours
+2. Add comments
+3. Uncomment admin pass
+4. See notes
+5. Invoice file (invoice.txt) is overwritten each booking; not per user or per booking. Consider invoice_<bookingid>.txt.

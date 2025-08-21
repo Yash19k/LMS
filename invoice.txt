@@ -1,0 +1,24 @@
+Date                     : 2025-08-14
+Booking ID               : 903156
+Pickup Address           : LJ
+Destination Address      : Maninagar
+Sender Name              : XYZ
+Receiver Name            : ABC
+Vehicle Type             : Car
+Weight                   : 20.00 kg
+Estimated Distance       : 16.26 km
+Delivery Type            : 
+Fare                     : ₹493.84
+=================================
+Date                     : 2025-08-19
+Booking ID               : 815440
+Pickup Address           : ahmedbad
+Destination Address      : kashmir
+Sender Name              : rohan
+Receiver Name            : unknown
+Vehicle Type             : Truck
+Weight                   : 3333.00 kg
+Estimated Distance       : 1465.06 km
+Delivery Type            : Express
+Fare                     : ₹62049.72
+=================================
