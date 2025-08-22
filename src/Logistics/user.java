@@ -19,7 +19,7 @@ public class user {
 
     public static void userMenu(String uName) throws Exception {
 
-        System.out.println("Welcome to user portal ");
+        System.out.println("==========Welcome to user portal==========");
         System.out.println("1.Book a delivery ");
         System.out.println("2.View Bookings");
         System.out.println("3.Cancel Booking");

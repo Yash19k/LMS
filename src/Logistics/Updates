@@ -4,3 +4,5 @@
 3. Uncomment admin pass
 4. See notes
 5. Invoice file (invoice.txt) is overwritten each booking; not per user or per booking. Consider invoice_<bookingid>.txt.
+6. viewreport --> viewReport Name Change
+7. user.java 215 line receiver and weight spelling correction

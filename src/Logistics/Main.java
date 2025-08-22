@@ -50,8 +50,9 @@ public class Main {
                     boolean flag2=true;
                     System.out.print("Enter email : ");
                     String email=sc.nextLine();
-                    System.out.print("Enter Password :  ");
+                    System.out.print("Enter Password : ");
                     String pass=sc.nextLine();
+                    System.out.println();
                     ResultSet rs = con.createStatement().executeQuery("Select email,password from user");
                     while (rs.next()) {
                         String email1 = rs.getString("email");

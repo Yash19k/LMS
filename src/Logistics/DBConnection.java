@@ -2,7 +2,7 @@ package Logistics;
 import java.sql.*;
 
 public class DBConnection {
-     static final String dbUrl = "jdbc:mysql://localhost:3306/rohan";
+     static final String dbUrl = "jdbc:mysql://localhost:3306/project";
      static final String dbUser = "root";
      static final String dbPass = "";
 
