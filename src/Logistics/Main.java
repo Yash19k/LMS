@@ -1,7 +1,7 @@
 package Logistics;
 import java.util.*;
 import java.sql.*;
-
+import static Logistics.AnsiColors.*;
 
 public class Main {
     static Scanner sc = new Scanner(System.in);
@@ -11,18 +11,18 @@ public class Main {
         Connection con = connection.getConnection();
         boolean flag1 = true;
         while (flag1) {
-            System.out.println("Welcome to logistics management app");
-            System.out.println("1.Admin Login");
+            System.out.println(CYAN+"Welcome to logistics management app");
+            System.out.println(BLUE+"1.Admin Login");
             System.out.println("2.User Registration");
             System.out.println("3.User Login");
             System.out.println("4.Exit");
-            System.out.print("Enter your choice : ");
+            System.out.print(WHITE+"Enter your choice : "+RESET);
             String  n = sc.nextLine().trim();
             switch (n) {
                 case "1" :{
-                    System.out.print("Enter UserName :");
+                    System.out.print(BLUE+"Enter UserName :");
                     String userName = sc.nextLine();
-                    System.out.print("Enter Password :");
+                    System.out.print("Enter Password :"+RESET);
                     String password = sc.nextLine();
                     boolean flag = false;
                     ResultSet rs = con.createStatement().executeQuery("Select * from admin");
@@ -38,7 +38,7 @@ public class Main {
                         admin admin = new admin(con,userName,password);
                         admin.menu();
                     } else {
-                        System.out.println("Wrong UserName or Password");
+                        System.out.println(RED+"Wrong UserName or Password"+RESET);
                     }
                     break;
                 }
@@ -48,9 +48,9 @@ public class Main {
                 }
                 case "3": {
                     boolean flag2=true;
-                    System.out.print("Enter email : ");
+                    System.out.print(BLUE+"Enter email : ");
                     String email=sc.nextLine();
-                    System.out.print("Enter Password : ");
+                    System.out.print("Enter Password : "+RESET);
                     String pass=sc.nextLine();
                     System.out.println();
                     ResultSet rs = con.createStatement().executeQuery("Select email,password from user");
@@ -65,18 +65,18 @@ public class Main {
                         }
                     }
                     if(flag2){
-                        System.out.println("Invalid UserName or Password");
+                        System.out.println(RED+"Invalid UserName or Password"+RESET);
                     }
                     break;
 
                 }
                 case "4":{
-                    System.out.println("Thanks for visiting us");
+                    System.out.println(GREEN+"Thanks for visiting us"+RESET);
                     flag1 = false;
                     break;
                 }
                 default:{
-                    System.out.println("Enter valid Choice");
+                    System.out.println(RED+"Enter valid Choice"+RESET);
                     break;
                 }
             }

@@ -1,4 +1,5 @@
 package Logistics;
+import static Logistics.AnsiColors.*;
 import java.util.*;
 import java.sql.*;
 import java.io.*;
@@ -20,15 +21,15 @@ public class admin {
 
     public static void menu() throws Exception {
         System.out.println();
-        System.out.println("========Welcome to Admin Portal========");
-        System.out.println("1.Manage Vehicle");
+        System.out.println(CYAN+"========Welcome to Admin Portal========"+RESET);
+        System.out.println(BLUE+"1.Manage Vehicle");
         System.out.println("2.Manage Driver");
         System.out.println("3.View Customer");
         System.out.println("4.Manage Deliveries");
-        System.out.println("5.View Report ");
+        System.out.println("5.View Report");
         System.out.println("6.Manage Admin Details");
-        System.out.println("7.Back");
-        System.out.print("Enter your choice : ");
+        System.out.println("7.Back"+RESET);
+        System.out.print(WHITE+"Enter your choice : "+RESET);
         String choice = sc.nextLine();
         switch (choice) {
             case "1": {
@@ -59,7 +60,7 @@ public class admin {
                 Main.main(null);
             }
             default: {
-                System.out.println("Invalid choice");
+                System.out.println(RED+"Invalid choice."+RESET);
                 menu();
                 break;
             }
@@ -70,29 +71,30 @@ public class admin {
         boolean flag1 = true;
         while (flag1) {
             System.out.println();
-            System.out.println("1.Enter Vehicle Details");
+            System.out.println(CYAN+"--------Vehicle Details--------"+RESET);
+            System.out.println(BLUE+"1.Enter Vehicle Details");
             System.out.println("2.Delete Vehicle Details");
             System.out.println("3.View Vehicle Details");
             System.out.println("4.Assign Vehicle to Driver");
-            System.out.println("5.Back");
-            System.out.print("Enter your choice : ");
+            System.out.println("5.Back"+RESET);
+            System.out.print(WHITE+"Enter your choice : "+RESET);
             String n = sc.nextLine();
             switch (n) {
                 case "1": {
                     CallableStatement cs = con.prepareCall("{ call insertVehicle(?,?,?,?,?,?)}");
                     String reg = "", cname = "", mname = "", fueltype = "", chassis = "", insurance = "";
                     while (true) {
-                        System.out.print("Enter Registration Number : ");
+                        System.out.print(BLUE+"Enter Registration Number : "+RESET);
                         reg = sc.nextLine().trim();
                         if (reg.length() == 10) {
                             break;
                         }
                         else {
-                            System.out.println("Registration number must be valid.");
+                            System.out.println(RED+"Enter a valid registration number."+RESET);
                         }
-                        }
+                    }
                     while (true) {
-                        System.out.print("Enter Company Name : ");
+                        System.out.print(BLUE+"Enter Company Name : "+RESET);
                         cname = sc.nextLine().trim();
                         boolean valid = true;
                         for (char ch : cname.toCharArray()) {
@@ -102,18 +104,17 @@ public class admin {
                             }
                         }
                         if (valid && cname.length() > 0) break;
-                        else System.out.println("Company name must contain only letters ");
+                        else System.out.println(RED+"Company name must contain only letters."+RESET);
                     }
                     while (true) {
-                        System.out.print("Enter Vehicle Model : ");
+                        System.out.print(BLUE+"Enter Vehicle Model : "+RESET);
                         mname = sc.nextLine().trim();
                         if (mname.length() > 0) break;
-                        else System.out.println("Vehicle model invalid.");
+                        else System.out.println(RED+"Invalid vehicle model ."+RESET);
                     }
                     while (true) {
-                        System.out.print("Enter Fuel Type (1: Petrol, 2: Diesel, 3: Electric): ");
+                        System.out.print(BLUE+"Enter Fuel Type (1 : Petrol, 2 : Diesel, 3 : Electric): "+RESET);
                         String choice = sc.nextLine();
-
                         if (choice.equalsIgnoreCase("1")) {
                             fueltype = "petrol";
                             break;
@@ -124,29 +125,33 @@ public class admin {
                             fueltype = "electric";
                             break;
                         } else {
-                            System.out.println("Invalid choice! Please enter 1, 2, or 3.");
+                            System.out.println(RED+"Invalid choice! Please enter 1, 2, or 3."+RESET);
                         }
                     }
 
                     while (true) {
-                        System.out.print("Enter Chassis Number : ");
+                        System.out.print(BLUE+"Enter Chassis Number : "+RESET);
                         chassis = sc.nextLine().trim();
-                        if (chassis.length() == 17) break;
-                        else System.out.println("Chassis number must hav 17 characters.");
+                        if (chassis.length() == 17){
+                            break;
+                        }
+                        else{
+                            System.out.println(RED+"Chassis number must have 17 characters."+RESET);
+                        }
                     }
                     while (true) {
-                        System.out.print("Enter Insurance Number : ");
+                        System.out.print(BLUE+"Enter Insurance Number : "+RESET);
                         insurance = sc.nextLine().trim();
                         if (insurance.length() == 10) break;
-                        else System.out.println("Enter correct insurance number.");
+                        else System.out.println(RED+"Enter correct insurance number."+RESET);
                     }
-                    System.out.println("\nVehicle registered successfully with following details:");
-                    System.out.println("Registration Number: " + reg);
+                    System.out.println(GREEN+"\nVehicle registered successfully with following details:"+RESET);
+                    System.out.println(WHITE+"Registration Number: " + reg);
                     System.out.println("Company Name: " + cname);
                     System.out.println("Vehicle Model: " + mname);
                     System.out.println("Fuel Type: " + fueltype);
                     System.out.println("Chassis Number: " + chassis);
-                    System.out.println("Insurance Number: " + insurance);
+                    System.out.println("Insurance Number: " + insurance+RESET);
                     cs.setString(1, reg);
                     cs.setString(2, cname);
                     cs.setString(3, mname);
@@ -162,18 +167,21 @@ public class admin {
                     boolean flag = true;
                     String cNumber = "";
                     while (flag) {
-                        System.out.print("Enter Chassis Number : ");
+                        System.out.print(BLUE+"Enter Chassis Number : "+RESET);
                         cNumber = sc.nextLine().trim();
                         if (cNumber.length() == 17) break;
-                        else System.out.println("Invalid Chassis Number");
+                        else System.out.println(RED+"Invalid Chassis Number"+RESET);
                     }
                     String delete = "Delete from vehicle where chassisno=?";
                     PreparedStatement ps = con.prepareStatement(delete);
                     ps.setString(1, cNumber);
                     int r = ps.executeUpdate();
-                    if (r > 0)
-                        System.out.println("The vehicle has been deleted");
-                    else System.out.println("The vehicle has not been deleted");
+                    if (r > 0){
+                        System.out.println(GREEN+"The vehicle has been deleted successfully"+RESET);
+                    }
+                    else{
+                        System.out.println(RED+"The vehicle has not been deleted"+RESET);
+                    }
                     Vehicle();
                     break;
                 }
@@ -198,10 +206,10 @@ public class admin {
                     break;
                 }
                 case "4": {
-                    System.out.println("Enter Vehicle id : ");
+                    System.out.println(BLUE+"Enter Vehicle id : ");
                     String id = sc.nextLine();
 
-                    System.out.println("Enter Driver id : ");
+                    System.out.println("Enter Driver id : "+RESET);
                     String did = sc.nextLine();
 
                     String checkVehicle = "SELECT vid FROM vehicle WHERE vid=?";
@@ -217,12 +225,12 @@ public class admin {
 
                         int r = ps.executeUpdate();
                         if (r > 0) {
-                            System.out.println("Vehicle Assigned Successfully ");
+                            System.out.println(GREEN+"Vehicle Assigned Successfully."+RESET);
                         } else {
-                            System.out.println("Driver ID not found ");
+                            System.out.println(RED+"Driver ID not found."+RESET);
                         }
                     } else {
-                        System.out.println("Vehicle ID does not exist ");
+                        System.out.println(RED+"Vehicle ID does not exist."+RESET);
                     }
                     Vehicle();
                     break;
@@ -233,7 +241,7 @@ public class admin {
                     break;
                 }
                 default: {
-                    System.out.println("Invalid choice");
+                    System.out.println(RED+"Invalid choice."+RESET);
                     Vehicle();
                 }
             }
@@ -242,17 +250,20 @@ public class admin {
 
     static void Driver() throws Exception {
         System.out.println();
-        System.out.println("1.Enter driver details ");
+        System.out.println(CYAN+"--------Manage Driver--------"+RESET);
+        System.out.println(BLUE+"1.Enter driver details ");
         System.out.println("2.Delete driver details");
         System.out.println("3.View driver details");
-        System.out.println("4.Back");
+        System.out.println("4.Back"+RESET);
+        System.out.print(WHITE+"Enter Choice : "+RESET);
+        System.out.println();
         String dChoice = sc.nextLine();
         switch (dChoice) {
             case "1": {
                 String fname, lname, mobile, gender, lnumber;
                 int age=0;
                 while (true) {
-                    System.out.print("Enter Driver First Name : ");
+                    System.out.print(BLUE+"Enter Driver First Name : ");
                     fname = sc.nextLine().trim();
 
                     boolean valid = true;
@@ -268,10 +279,10 @@ public class admin {
                     }
 
                     if (valid) break;
-                    else System.out.println(" Invalid first name. Only alphabets allowed.");
+                    else System.out.println(RED+"Invalid first name. Only alphabets allowed."+RESET);
                 }
                 while (true) {
-                    System.out.print("Enter Driver Last Name : ");
+                    System.out.print(BLUE+"Enter Driver Last Name : ");
                     lname = sc.nextLine().trim();
 
                     boolean valid = true;
@@ -287,12 +298,12 @@ public class admin {
                     }
 
                     if (valid) break;
-                    else System.out.println(" Invalid last name. Only alphabets allowed.");
+                    else System.out.println(RED+"Invalid last name. Only alphabets allowed.");
                 }
 
 
                 while (true) {
-                    System.out.print("Enter Driver Mobile Number : ");
+                    System.out.print(BLUE+"Enter Driver Mobile Number : ");
                     mobile = sc.nextLine().trim();
 
                     boolean valid = mobile.length() == 10;
@@ -306,29 +317,25 @@ public class admin {
                     }
 
                     if (valid) break;
-                    else System.out.println(" Invalid mobile number. Must be 10 digits.");
+                    else System.out.println(RED+"Invalid mobile number.Must be a 10 digit number.");
                 }
 
 
                 while (true) {
-                    System.out.print("Enter Driver Age : ");
+                    System.out.print(BLUE+"Enter Driver Age : ");
                     String input = sc.nextLine().trim();
                     try {
                         age = Integer.parseInt(input);
-                    } catch (NumberFormatException e) {
-                        System.out.println(" Invalid age. Enter a valid number.");
-                    }
-                    finally {
                         break;
+                    } catch (NumberFormatException e) {
+                        System.out.println(RED+"Invalid age. Enter a valid number.");
                     }
                 }
 
-                while (true) {
-                    System.out.println("Enter Driver Gender: ");
-                    System.out.println("1. Male");
-                    System.out.println("2. Female");
-                    System.out.print("Enter Choice: ");
 
+                while (true) {
+                    System.out.println(BLUE+"Enter Driver Gender (1:Male,2:Female): ");
+                    System.out.print("Enter Choice : ");
                     String choice = sc.nextLine();
 
                     switch (choice) {
@@ -348,7 +355,7 @@ public class admin {
 
                 boolean flagl = false;
                 while (true) {
-                    System.out.print("Enter Driving License Number : ");
+                    System.out.print(BLUE+"Enter Driving License Number : ");
                     lnumber = sc.nextLine();
                     if (lnumber == null || lnumber.length() != 15) {
                         flagl = true;
@@ -365,7 +372,7 @@ public class admin {
                         }
                     }
                     if (flagl) {
-                        System.out.println(" Invalid License Number! Try again.");
+                        System.out.println(RED+"Invalid License Number! Try again.");
                     } else {
                         break;
                     }
@@ -379,29 +386,29 @@ public class admin {
                 cs1.setString(6, lnumber);
                 try {
                     cs1.executeUpdate();
-                    System.out.println("Driver added successfully!");
-                    System.out.println("Driver Details have been inserted:");
+                    System.out.println(GREEN+"Driver added successfully!");
+                    System.out.println(WHITE+"Following driver details have been inserted:");
                     System.out.println("Name: " + fname + " " + lname);
                     System.out.println("Mobile: " + mobile);
                     System.out.println("Age: " + age);
                     System.out.println("Gender: " + gender);
                 } catch (SQLException e) {
-                    System.out.println("Validation Error: " + e.getMessage());
+                    System.out.println(RED+"Validation Error: " + e.getMessage());
                 }
                 Driver();
                 break;
             }
             case "2": {
-                System.out.print("1.Enter driver license number : ");
+                System.out.print(BLUE+"Enter driver license number : ");
                 String lnum = sc.nextLine();
                 String delete = "delete from driver where licenseNumber=?";
                 PreparedStatement ps = con.prepareStatement(delete);
                 ps.setString(1, lnum);
                 int r = ps.executeUpdate();
                 if (r > 0) {
-                    System.out.println("Driver Deleted Successfully!");
+                    System.out.println(GREEN+"Driver Deleted Successfully!");
                 } else {
-                    System.out.println("Driver Delete Failed!");
+                    System.out.println(RED+"Driver Delete Failed!");
                 }
                 Driver();
                 break;
@@ -430,7 +437,7 @@ public class admin {
                 break;
             }
             default: {
-                System.out.println("Enter valid Details");
+                System.out.println(RED+"Enter a choice between 1-4");
                 Driver();
             }
 
@@ -545,10 +552,13 @@ public class admin {
     }
 
     public static void manageDeliveries() throws Exception {
+        System.out.println();
+        System.out.println("--------Manage Deliveries--------");
         System.out.println("1.Assign a delivery");
         System.out.println("2.View Pending deliveries");
         System.out.println("3.View all Deliveries");
         System.out.println("4.Back");
+        System.out.print("Enter Choice : ");
         String  dChoice = sc.nextLine();
         switch (dChoice) {
             case "1": {
@@ -567,12 +577,14 @@ public class admin {
                         cqE.enqueue(express);
                     }
                 }
+                System.out.println("--------Choose Delivery Type--------");
                 System.out.println("1.Choose a order from normal queue");
                 System.out.println("2.Choose a order from express queue ");
+                System.out.print("Enter Choice");
                 String choice = sc.nextLine();
                 if (choice.equalsIgnoreCase("1")) {
                     if (cqN.isEmpty()) {
-                        System.out.println("There no pending  normal deliveries");
+                        System.out.println("There no pending normal deliveries left.");
 
                     } else {
                         ds n = cqN.dequeue();
@@ -585,12 +597,12 @@ public class admin {
                         if (r > 0) {
                             System.out.println("Booking Updated Successfully!");
                         } else {
-                            System.out.println("Booking Updated Failed!");
+                            System.out.println("Booking Update Failed!");
                         }
                     }
                 } else if (choice.equalsIgnoreCase("2")) {
                     if (cqE.isEmpty()) {
-                        System.out.println("There no pending express deliveries");
+                        System.out.println("There no pending express deliveries left.");
 
                     } else {
                         ds n = cqE.dequeue();
@@ -607,7 +619,7 @@ public class admin {
                         }
                     }
                 } else {
-                    System.out.println("Invalid choice");
+                    System.out.println("Invalid choice.");
                     manageDeliveries();
                 }
                 manageDeliveries();
@@ -658,7 +670,7 @@ public class admin {
                 break;
             }
             default: {
-                System.out.println("Invalid choice");
+                System.out.println("Invalid choice.");
                 manageDeliveries();
                 break;
             }
@@ -666,38 +678,37 @@ public class admin {
     }
 
     public static void viewCustomer() throws Exception {
-        System.out.println("1.View all Customer by fare");
-        System.out.println("2..View all Customer alphabetically");
+        System.out.println("--------View Customers--------");
+        System.out.println("1.View all customer by fare");
+        System.out.println("2.View all customer alphabetically");
         System.out.println("3.Back");
         String choice = sc.nextLine();
         switch (choice) {
             case "1": {
-                String select="SELECT  distinct u.firstName, u.lastName, u.mobilenumber, u.age, u.gender, u.email, b.fare,b.bookingid   FROM user u JOIN booking b ON u.email = b.email;";
+                String select="SELECT  distinct u.firstName, u.lastName, u.mobilenumber, u.age, u.gender, u.email, b.fare,b.bookingid FROM user u JOIN booking b ON u.email = b.email;";
                 ResultSet rs = con.createStatement().executeQuery(select);
                 while (rs.next()) {
                         String firstName = rs.getString("firstName");
-                        String lastName  = rs.getString("lastName");
-                        String mobile    = rs.getString("mobilenumber");
-                        String age       = rs.getString("age");
-                        String gender    = rs.getString("gender");
-                        String email     = rs.getString("email");
-                        double fare      = rs.getDouble("fare");
-                        String bookingId= rs.getString("bookingid");
+                        String lastName = rs.getString("lastName");
+                        String mobile = rs.getString("mobilenumber");
+                        String age = rs.getString("age");
+                        String gender = rs.getString("gender");
+                        String email = rs.getString("email");
+                        double fare = rs.getDouble("fare");
+                        String bookingId = rs.getString("bookingid");
                         linkedList node = new linkedList(firstName,lastName,mobile,age,gender,email,fare,bookingId);
                         ll.addLast(node);
                     }
 
                 ll.sortByFare();
                 ll.display();
-
-
                 viewCustomer();
                 break;
             }
+
             case "2":{
 
-
-                String select="SELECT  distinct u.firstName, u.lastName, u.mobilenumber, u.age, u.gender, u.email, b.fare,b.bookingid   FROM user u JOIN booking b ON u.email = b.email;";
+                String select="SELECT  distinct u.firstName, u.lastName, u.mobilenumber, u.age, u.gender, u.email, b.fare,b.bookingid FROM user u JOIN booking b ON u.email = b.email;";
                 ResultSet rs = con.createStatement().executeQuery(select);
                 while (rs.next()) {
                     String firstName = rs.getString("firstName");
@@ -714,8 +725,6 @@ public class admin {
 
                 ll.sortByUserName();
                 ll.display();
-
-
                 viewCustomer();
                 break;
             }
@@ -724,11 +733,11 @@ public class admin {
                 menu();
                 break;
             }
+
             default:{
                 System.out.println("Invalid Choice");
             }
         }
-
     }
 }
 

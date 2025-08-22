@@ -1,6 +1,7 @@
 package Logistics;
 import java.sql.*;
 import java.util.*;
+import static Logistics.AnsiColors.*;
 public class userRegistration {
     static Scanner sc = new Scanner(System.in);
 
@@ -11,7 +12,7 @@ public class userRegistration {
             long mobile;
             int age = 0;
             while (true) {
-            System.out.print("Enter First Name:");
+            System.out.print(BLUE+"Enter First Name:");
             fname = sc.next();
             boolean valid = true;
             for (char ch : fname.toCharArray()) {
@@ -21,10 +22,10 @@ public class userRegistration {
                 }
             }
             if (valid && fname.length() >= 2) break;
-            else System.out.print("First name must have only letters and at least 2 characters.");
+            else System.out.print(RED+"First name must have only letters and at least 2 characters.");
         }
             while (true) {
-                System.out.print("Enter Last Name:");
+                System.out.print(BLUE+"Enter Last Name:");
                 lname = sc.next();
                 boolean valid = true;
                 for (char ch : lname.toCharArray()) {
@@ -34,10 +35,10 @@ public class userRegistration {
                     }
                 }
                 if (valid && lname.length() >= 2) break;
-                else System.out.print("Last name must have only letters and at least 2 characters.");
+                else System.out.print(RED+"Last name must have only letters and at least 2 characters.");
             }
             while (true) {
-                System.out.print("Enter Mobile number:");
+                System.out.print(BLUE+"Enter Mobile number:");
                 try {
                     mobile = sc.nextLong();
                     long temp = mobile;
@@ -47,27 +48,27 @@ public class userRegistration {
                         temp = temp / 10;
                     }
                     if (count == 10) break;
-                    else System.out.print("Mobile number must be exactly 10 digits.");
+                    else System.out.print(RED+"Mobile number must be exactly 10 digits.");
                 } catch (InputMismatchException e) {
-                    System.out.println("Invalid mobile number.");
+                    System.out.println(RED+"Invalid mobile number.");
                 }
             }
             sc.nextLine();
         while (true) {
-            System.out.print("Enter User Age : ");
+            System.out.print(BLUE+"Enter User Age : ");
             String input = sc.nextLine().trim();
             try {
                 age = Integer.parseInt(input);
                 break;
             } catch (NumberFormatException e) {
-                System.out.println(" Invalid age. Enter a valid number.");
+                System.out.println(RED+"Invalid age. Enter a valid number.");
             }
         }
         while (true) {
-            System.out.println("Enter Gender:");
+            System.out.println(BLUE+"Enter Gender:");
             System.out.println("1. Male");
             System.out.println("2. Female");
-            System.out.print("Enter Choice: ");
+            System.out.print(WHITE+"Enter Choice: ");
             String choice = sc.nextLine().trim();
 
             switch (choice) {
@@ -85,24 +86,24 @@ public class userRegistration {
         }
 
         while (true) {
-                System.out.print("Enter Email:");
+                System.out.print(WHITE+"Enter Email:");
                 email = sc.next();
                 if (email.endsWith("@gmail.com") && email.length() > 10) break;
-                else System.out.print("Invalid email format.");
+                else System.out.print(RED+"Invalid email format.");
             }
             while (true) {
-                System.out.print("Enter Password (minimum 8 characters):");
+                System.out.print(BLUE+"Enter Password (minimum 8 characters):");
                 password = sc.next();
                 if (password.length() < 8) {
-                    System.out.print("Password too short.");
+                    System.out.print(RED+"Password too short.");
                     continue;
                 }
 
-                System.out.print("Enter Confirm Password:");
+                System.out.print(BLUE+"Enter Password Again to Confirm:");
                 confirmPassword = sc.next();
 
                 if (password.equals(confirmPassword)) break;
-                else System.out.print("Passwords do not match.");
+                else System.out.print(RED+"Passwords do not match.");
             }
             try {
                 cs.setString(1, fname);
@@ -113,7 +114,7 @@ public class userRegistration {
                 cs.setString(6, email);
                 cs.setString(7, password);
                 cs.execute();
-                System.out.println("User successfully registered!");
+                System.out.println(GREEN+"User successfully registered!");
             }
             catch(SQLException e) {
                 System.out.println(e.getMessage());

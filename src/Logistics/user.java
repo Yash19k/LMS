@@ -6,6 +6,7 @@ import java.time.*;
 import java.util.*;
 import java.sql.*;
 import org.json.*;
+import static Logistics.AnsiColors.*;
 public class user {
     static Connection con;
     static String email;
@@ -19,14 +20,14 @@ public class user {
 
     public static void userMenu(String uName) throws Exception {
 
-        System.out.println("==========Welcome to user portal==========");
-        System.out.println("1.Book a delivery ");
+        System.out.println(CYAN+"==========Welcome to user portal==========");
+        System.out.println(BLUE+"1.Book a delivery ");
         System.out.println("2.View Bookings");
         System.out.println("3.Cancel Booking");
         System.out.println("4.Track Delivery");
         System.out.println("5.Manage Personal Details");
         System.out.println("6.Exit");
-        System.out.print("Enter Choice : ");
+        System.out.print(WHITE+"Enter Choice : ");
         String choice = sc.nextLine();
         switch (choice) {
             case "1": {
@@ -54,35 +55,35 @@ public class user {
                 break;
             }
             default: {
-                System.out.println("Invalid Choice");
+                System.out.println(RED+"Invalid Choice");
             }
         }
     }
 
     static void bookDelivery() throws Exception {
-        System.out.print("Enter PickUp Address : ");
+        System.out.print(BLUE+"Enter PickUp Address : ");
         String pLocation = sc.nextLine();
         System.out.print("Enter Destination Address : ");
         String dLocation = sc.nextLine();
         System.out.print("Enter Sender Name : ");
         String sName = sc.nextLine();
         while (!isValidName(sName)) {
-            System.out.print("Invalid sender name! Only letters allowed. Re-enter : ");
+            System.out.print(RED+"Invalid sender name! Only letters allowed. Re-enter : ");
             sName = sc.nextLine();
         }
 
 
-        System.out.print("Enter Receiver Name : ");
+        System.out.print(BLUE+"Enter Receiver Name : ");
         String rName = sc.nextLine();
         while (!isValidName(rName)) {
-            System.out.print("Invalid receiver name! Only letters allowed. Re-enter : ");
+            System.out.print(RED+"Invalid receiver name! Only letters allowed. Re-enter : ");
             rName = sc.nextLine();
         }
         String vType = "";
         while(true){
-            System.out.println("Enter type of Vehicle (Truck, Car,  Tempo)");
+            System.out.println(BLUE+"Enter type of Vehicle (Truck, Car,  Tempo)");
             System.out.println("1.Truck \n2.Car\n3.Tempo");
-            System.out.print("Enter Choice : ");
+            System.out.print(WHITE+"Enter Choice : ");
             vType = " ";
             String i=sc.nextLine();
 
@@ -97,15 +98,15 @@ public class user {
                 break;
             }
             else{
-                System.out.println("Enter valid Input");
+                System.out.println(RED+"Enter valid Input");
             }
         }
         String dType;
         while (true) {
-            System.out.println("Enter Type of Delivery:");
+            System.out.println(BLUE+"Enter Type of Delivery:");
             System.out.println("1. Express");
             System.out.println("2. Normal");
-            System.out.print("Enter Choice: ");
+            System.out.print(WHITE+"Enter Choice: ");
             String choice = sc.nextLine();
 
             switch (choice) {
@@ -116,7 +117,7 @@ public class user {
                     dType = "Normal";
                     break;
                 default:
-                    System.out.println("Please enter only 1 or 2.");
+                    System.out.println(RED+"Please enter only 1 or 2.");
                     continue;
             }
             break;
@@ -124,17 +125,17 @@ public class user {
 
         double weight=0;
         while (true) {
-            System.out.print("Enter Weight (in kilograms): ");
+            System.out.print(BLUE+"Enter Weight (in kilograms): ");
             String input = sc.nextLine().trim();
             try {
                 weight = Double.parseDouble(input);
                 if (weight > 0 && weight <= 10000) {
                     break;
                 } else {
-                    System.out.println("Invalid weight. Please enter a value greater than 0 and less than 10,000.");
+                    System.out.println(RED+"Invalid weight. Please enter a value greater than 0 and less than 10,000.");
                 }
             } catch (NumberFormatException e) {
-                System.out.println("Please enter a valid numeric value.");
+                System.out.println(RED+"Please enter a valid numeric value.");
             }
         }
         double distance = getDistanceInKm(pLocation, dLocation, "AIzaSyDzjN-ADp_DyF9crTyZjR-mp6ZQ7m3ryfk");
@@ -160,7 +161,7 @@ public class user {
         boolean flag=true;
         String pMode="";
         while(flag) {
-            System.out.println("Following Payment Option are available");
+            System.out.println(BLUE+"Following Payment Option are available");
             System.out.println("1.Credit Card");
             System.out.println("2.UPI");
             String choice=sc.nextLine();
@@ -173,7 +174,7 @@ public class user {
                          flag=false;
                      }
                      else{
-                         System.out.println("Payment Failed");
+                         System.out.println(RED+"Payment Failed");
                      }
                     break;
                 }
@@ -185,13 +186,13 @@ public class user {
                         flag=false;
                     }
                     else{
-                        System.out.println("Payment Failed");
+                        System.out.println(RED+"Payment Failed");
                     }
 
                     break;
                 }
                 default:{
-                    System.out.println("Enter valid choice");
+                    System.out.println(RED+"Enter valid choice");
                 }
             }
         }
@@ -219,7 +220,7 @@ public class user {
             try (ResultSet rs = ps.executeQuery()) {
                 System.out.println("\n========= Your Bookings =========");
                 if (!rs.isBeforeFirst()) {
-                    System.out.println("No bookings found.");
+                    System.out.println(RED+"No bookings found.");
                     return;
                 }
                 System.out.printf("%-12s %-12s %-25s %-15s %-15s %-15s %-18s %-8s %-12s %-10s\n",
@@ -244,14 +245,14 @@ public class user {
                 System.out.println("=================================\n");
             }
         } catch (SQLException e) {
-            System.out.println("Error fetching bookings: " + e.getMessage());
+            System.out.println(RED+"Error fetching bookings: " + e.getMessage());
         }
         userMenu(email);
     }
 
     static void cancelBooking() throws Exception {
 
-        System.out.print("Enter Booking ID to cancel: ");
+        System.out.print(BLUE+"Enter Booking ID to cancel: ");
         String bookingId = sc.nextLine();
         String deleteSql = "DELETE FROM booking WHERE bookingid = ? and status='pending' and email=?";
         PreparedStatement ps = con.prepareStatement(deleteSql);
@@ -260,15 +261,15 @@ public class user {
 
         int affectedRows = ps.executeUpdate();
         if (affectedRows > 0) {
-            System.out.println("Booking deleted successfully.");
+            System.out.println(GREEN+"Booking deleted successfully.");
         } else {
-            System.out.println("Booking deletion Failed");
+            System.out.println(RED+"Booking deletion Failed");
         }
         userMenu(email);
     }
 
     static void trackBooking() throws Exception {
-        System.out.print("Enter Booking ID to track: ");
+        System.out.print(BLUE+"Enter Booking ID to track: ");
         String bookingId = sc.nextLine();
         String query = "SELECT bookingid, senderName, recieverName, status FROM booking WHERE bookingid = ? AND email = ?";
         PreparedStatement ps = con.prepareStatement(query);
@@ -287,7 +288,7 @@ public class user {
             System.out.printf("%-20s: %s\n", "Status", status);
             System.out.println("=================================\n");
         } else {
-            System.out.println("Booking not found.");
+            System.out.println(RED+"Booking not found.");
         }
         userMenu(email);
     }
@@ -323,7 +324,7 @@ public class user {
             String fileName = "invoice.txt";
             PrintWriter writer = new PrintWriter(new FileWriter(fileName,true));
 
-            System.out.println("============ INVOICE ============");
+            System.out.println(WHITE+"============ INVOICE ============");
             writer.printf("%-25s: %s\n", "Date", date);
             writer.printf("%-25s: %s\n", "Booking ID", bookingId);
             writer.printf("%-25s: %s\n", "Pickup Address", pLocation);
@@ -338,7 +339,7 @@ public class user {
             writer.println("=================================");
             writer.close();
         } catch (IOException e) {
-            System.out.println("Error writing invoice: " + e.getMessage());
+            System.out.println(RED+"Error writing invoice: " + e.getMessage());
         }
     }
 
@@ -401,19 +402,20 @@ public class user {
     }
 
     public static void managePersonalDetails() throws Exception {
-        System.out.println("1.Update Password");
+        System.out.println(BLUE+"1.Update Password");
         System.out.println("2.Update Mobile Number");
         System.out.println("3.Back");
+        System.out.print(WHITE+"Enter Choice : ");
         String choice = sc.nextLine();
         switch (choice) {
             case "1": {
                 while (true) {
-                    System.out.println("Enter new Password");
+                    System.out.println(BLUE+"Enter new Password");
                     String password = sc.nextLine();
                     System.out.println("Enter Confirm Password");
                     String confirmPassword = sc.nextLine();
                     if (password.length() == 0 || confirmPassword.length() == 0) {
-                        System.out.println("Password or Confirm Password is empty");
+                        System.out.println(RED+"Password or Confirm Password is empty");
                         continue;
                     }
                     if (password.equals(confirmPassword)) {
@@ -421,14 +423,14 @@ public class user {
                         Statement stmt = con.createStatement();
                         int r=stmt.executeUpdate(update);
                         if(r>0){
-                            System.out.println("Password updated successfully");
+                            System.out.println(GREEN+"Password updated successfully");
                         }
                         else{
-                            System.out.println("Password update failed");
+                            System.out.println(RED+"Password update failed");
                         }
                         break;
                     } else {
-                        System.out.println("Passwords do not match");
+                        System.out.println(RED+"Passwords do not match");
                     }
                 }
                 managePersonalDetails();
@@ -437,7 +439,7 @@ public class user {
             case "2":{
                 long mobile=0;
                 while (true) {
-                    System.out.print("Enter Mobile number:");
+                    System.out.print(BLUE+"Enter Mobile number:");
                     try {
                         mobile = sc.nextLong();
                         long temp = mobile;
@@ -447,9 +449,9 @@ public class user {
                             temp = temp / 10;
                         }
                         if (count == 10) break;
-                        else System.out.print("Mobile number must be exactly 10 digits.");
+                        else System.out.print(RED+"Mobile number must be exactly 10 digits.");
                     } catch (InputMismatchException e) {
-                        System.out.println("Invalid mobile number.");
+                        System.out.println(RED+"Invalid mobile number.");
                         sc.next();
                     }
                 }
@@ -459,10 +461,10 @@ public class user {
                 stmt.setString(2, email);
                 int r=stmt.executeUpdate();
                 if(r>0){
-                    System.out.println("Mobile number updated successfully");
+                    System.out.println(BLUE+"Mobile number updated successfully");
                 }
                 else{
-                    System.out.println("Mobile number update failed");
+                    System.out.println(RED+"Mobile number update failed");
                 }
                 managePersonalDetails();
                 break;
@@ -472,7 +474,7 @@ public class user {
                 break;
             }
             default:
-                System.out.println("Invalid choice");
+                System.out.println(RED+"Invalid choice");
                 managePersonalDetails();
                 break;
 

@@ -6,3 +6,7 @@
 5. Invoice file (invoice.txt) is overwritten each booking; not per user or per booking. Consider invoice_<bookingid>.txt.
 6. viewreport --> viewReport Name Change
 7. user.java 215 line receiver and weight spelling correction
+8. admin.java --> 2.Delete Vehicle Details if not found then must print not found insted of invalid number
+9. Driver first and last name it takes 1 value eg. it take "a" as an input
+10. In driver age if a character is entered it shows validation but then exits the loop without taking a valid entry
+11. Also for lisence number is a duplicate entry is given then take entry in loop

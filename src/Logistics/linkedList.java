@@ -1,5 +1,6 @@
 package Logistics;
 
+
 public class linkedList {
     String lastName;
     String firstName;
