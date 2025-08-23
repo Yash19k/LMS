@@ -30,7 +30,7 @@ public class admin {
         System.out.println("6.Manage Admin Details");
         System.out.println("7.Back"+RESET);
         System.out.print(WHITE+"Enter your choice : "+RESET);
-        String choice = sc.nextLine();
+        String choice = sc.nextLine().trim();
         switch (choice) {
             case "1": {
                 Vehicle();
@@ -78,7 +78,7 @@ public class admin {
             System.out.println("4.Assign Vehicle to Driver");
             System.out.println("5.Back"+RESET);
             System.out.print(WHITE+"Enter your choice : "+RESET);
-            String n = sc.nextLine();
+            String n = sc.nextLine().trim();
             switch (n) {
                 case "1": {
                     CallableStatement cs = con.prepareCall("{ call insertVehicle(?,?,?,?,?,?)}");
@@ -103,18 +103,18 @@ public class admin {
                                 break;
                             }
                         }
-                        if (valid && cname.length() > 0) break;
+                        if (valid && cname.length() > 1) break;
                         else System.out.println(RED+"Company name must contain only letters."+RESET);
                     }
                     while (true) {
                         System.out.print(BLUE+"Enter Vehicle Model : "+RESET);
                         mname = sc.nextLine().trim();
-                        if (mname.length() > 0) break;
+                        if (mname.length() > 1) break;
                         else System.out.println(RED+"Invalid vehicle model ."+RESET);
                     }
                     while (true) {
                         System.out.print(BLUE+"Enter Fuel Type (1 : Petrol, 2 : Diesel, 3 : Electric): "+RESET);
-                        String choice = sc.nextLine();
+                        String choice = sc.nextLine().trim();
                         if (choice.equalsIgnoreCase("1")) {
                             fueltype = "petrol";
                             break;
@@ -258,7 +258,7 @@ public class admin {
         System.out.println("3.View driver details");
         System.out.println("4.Back"+RESET);
         System.out.print(WHITE+"Enter Choice : "+RESET);
-        String dChoice = sc.nextLine();
+        String dChoice = sc.nextLine().trim();
 
         switch (dChoice) {
             case "1": {
@@ -269,7 +269,7 @@ public class admin {
                     fname = sc.nextLine().trim();
 
                     boolean valid = true;
-                    if (fname.isEmpty()) {
+                    if (fname.isEmpty()||fname.length()<=1) {
                         valid = false;
                     } else {
                         for (char c : fname.toCharArray()) {
@@ -288,7 +288,7 @@ public class admin {
                     lname = sc.nextLine().trim();
 
                     boolean valid = true;
-                    if (lname.isEmpty()) {
+                    if (lname.isEmpty()||lname.length()<=1) {
                         valid = false;
                     } else {
                         for (char c : lname.toCharArray()) {
@@ -338,7 +338,7 @@ public class admin {
                 while (true) {
                     System.out.println(BLUE+"Enter Driver Gender (1:Male,2:Female) ");
                     System.out.print("Enter Choice : ");
-                    String choice = sc.nextLine();
+                    String choice = sc.nextLine().trim();
 
                     switch (choice) {
                         case "1":
@@ -476,7 +476,7 @@ public class admin {
         System.out.println("3.Update Password");
         System.out.println("4.Back");
         System.out.print(WHITE+"Enter Choice : ");
-        String choice = sc.nextLine();
+        String choice = sc.nextLine().trim();
         if (choice.equalsIgnoreCase("1")) {
             String username = "";
             String password = "";
@@ -568,7 +568,7 @@ public class admin {
         System.out.println("3.View all Deliveries");
         System.out.println("4.Back");
         System.out.print(WHITE+"Enter Choice : ");
-        String  dChoice = sc.nextLine();
+        String  dChoice = sc.nextLine().trim();
         switch (dChoice) {
             case "1": {
                 System.out.println();
@@ -591,7 +591,7 @@ public class admin {
                 System.out.println(BLUE+"1.Choose a order from normal queue");
                 System.out.println("2.Choose a order from express queue ");
                 System.out.print(WHITE+"Enter Choice");
-                String choice = sc.nextLine();
+                String choice = sc.nextLine().trim();
                 if (choice.equalsIgnoreCase("1")) {
                     if (cqN.isEmpty()) {
                         System.out.println(RED+"There no pending normal deliveries left.");
@@ -639,6 +639,9 @@ public class admin {
                 System.out.println();
                 String view = "Select * from booking where status='pending'";
                 ResultSet rs = con.createStatement().executeQuery(view);
+                 System.out.printf(WHITE+"%-10s %-15s %-25s %-20s %-20s %-15s %-10sn",
+                        "BID", "Date", "Email", "Pickup", "Destination", "Type", "Amount");
+                System.out.println("-------------------------------------------------------------------------------------------------------------------");
                 while (rs.next()) {
                     String bid = rs.getString(1);
                     String email = rs.getString("email");
