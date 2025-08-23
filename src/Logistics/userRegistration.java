@@ -90,35 +90,33 @@ public class userRegistration {
                 email = sc.next();
                 if (email.endsWith("@gmail.com") && email.length() > 10) break;
                 else System.out.print(RED+"Invalid email format.");
-            }
-            while (true) {
-                System.out.print(BLUE+"Enter Password (minimum 8 characters):");
-                password = sc.next();
-                if (password.length() < 8) {
-                    System.out.print(RED+"Password too short.");
-                    continue;
-                }
-
-                System.out.print(BLUE+"Enter Password Again to Confirm:");
-                confirmPassword = sc.next();
-
-                if (password.equals(confirmPassword)) break;
-                else System.out.print(RED+"Passwords do not match.");
-            }
-            try {
-                cs.setString(1, fname);
-                cs.setString(2, lname);
-                cs.setLong(3, mobile);
-                cs.setInt(5, age);
-                cs.setString(4, gender);
-                cs.setString(6, email);
-                cs.setString(7, password);
-                cs.execute();
-                System.out.println(GREEN+"User successfully registered!");
-            }
-            catch(SQLException e) {
-                System.out.println(e.getMessage());
-            }
         }
+        while (true) {
+            System.out.print(BLUE+"Enter Password (minimum 8 characters):");
+            password = sc.next();
+            if (password.length() < 8) {
+                System.out.print(RED+"Password too short.");
+                continue;
+            }
+            System.out.print(BLUE+"Enter Password Again to Confirm:");
+            confirmPassword = sc.next();
+            if (password.equals(confirmPassword)) break;
+            else System.out.print(RED+"Passwords do not match.");
+            }
+        try {
+            cs.setString(1, fname);
+            cs.setString(2, lname);
+            cs.setLong(3, mobile);
+            cs.setInt(5, age);
+            cs.setString(4, gender);
+            cs.setString(6, email);
+            cs.setString(7, password);
+            cs.execute();
+            System.out.println(GREEN+"User successfully registered!");
         }
+        catch(SQLException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+}
 

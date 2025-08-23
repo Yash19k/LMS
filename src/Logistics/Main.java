@@ -10,19 +10,27 @@ public class Main {
         DBConnection connection = new DBConnection();
         Connection con = connection.getConnection();
         boolean flag1 = true;
+        System.out.println();
+        System.out.println(CYAN + "=======================================================" + RESET);
+        System.out.println(BLUE + "      🚚  WELCOME TO LOGISTICS MANAGEMENT SYSTEM   " + RESET);
+        System.out.println(CYAN + "=======================================================" + RESET);
         while (flag1) {
-            System.out.println(CYAN+"Welcome to logistics management app");
+
+            System.out.println();
+            System.out.println(CYAN+"Your Choices ");
             System.out.println(BLUE+"1.Admin Login");
             System.out.println("2.User Registration");
             System.out.println("3.User Login");
             System.out.println("4.Exit");
-            System.out.print(WHITE+"Enter your choice : "+RESET);
+            System.out.print(WHITE+"Enter choice : "+RESET);
             String  n = sc.nextLine().trim();
             switch (n) {
                 case "1" :{
-                    System.out.print(BLUE+"Enter UserName :");
+                    System.out.println();
+                    System.out.println(YELLOW+"-----Admin Login-----");
+                    System.out.print(BLUE+"Enter UserName : ");
                     String userName = sc.nextLine();
-                    System.out.print("Enter Password :"+RESET);
+                    System.out.print("Enter Password : "+RESET);
                     String password = sc.nextLine();
                     boolean flag = false;
                     ResultSet rs = con.createStatement().executeQuery("Select * from admin");
@@ -35,6 +43,13 @@ public class Main {
                         }
                     }
                     if (flag == true) {
+                        System.out.print(GREEN + "Logging in" + RESET);
+                        for (int i = 0; i < 4; i++) {
+                            Thread.sleep(500);
+                            System.out.print(".");
+                        }
+                        System.out.println();
+
                         admin admin = new admin(con,userName,password);
                         admin.menu();
                     } else {
@@ -43,25 +58,35 @@ public class Main {
                     break;
                 }
                 case "2":{
+                    System.out.println();
+                    System.out.println(CYAN+"----User Registrations----"+RESET);
                     userRegistration.registerUser(con);
                     break;
                 }
                 case "3": {
                     boolean flag2=true;
+                    System.out.println();
+                    System.out.println(YELLOW+"-----User Login-----");
                     System.out.print(BLUE+"Enter email : ");
                     String email=sc.nextLine();
                     System.out.print("Enter Password : "+RESET);
                     String pass=sc.nextLine();
-                    System.out.println();
                     ResultSet rs = con.createStatement().executeQuery("Select email,password from user");
                     while (rs.next()) {
                         String email1 = rs.getString("email");
                         String pass1 = rs.getString("password");
                         if (email1.equals(email) && pass1.equals(pass)) {
                             flag2=false;
+                            System.out.print(GREEN + "Logging in" + RESET);
+                            for (int i = 0; i < 4; i++) {
+                                Thread.sleep(500);
+                                System.out.print(".");
+                            }
+                            System.out.println();
+                            System.out.println();
                             user usr = new user(con,rs.getString("email"));
-                        user.userMenu(rs.getString("email"));
-                        break;
+                            user.userMenu(rs.getString("email"));
+                            break;
                         }
                     }
                     if(flag2){

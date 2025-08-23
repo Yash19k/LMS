@@ -71,7 +71,7 @@ public class admin {
         boolean flag1 = true;
         while (flag1) {
             System.out.println();
-            System.out.println(CYAN+"--------Vehicle Details--------"+RESET);
+            System.out.println(CYAN+"--------Manage Vehicle--------"+RESET);
             System.out.println(BLUE+"1.Enter Vehicle Details");
             System.out.println("2.Delete Vehicle Details");
             System.out.println("3.View Vehicle Details");
@@ -187,6 +187,8 @@ public class admin {
                 }
                 case "3": {
                     ResultSet rs = con.createStatement().executeQuery("select * from vehicle");
+                    System.out.println(WHITE+"---------------------------------------Vehicle Details-----------------------------------------");
+                    System.out.println("-----------------------------------------------------------------------------------------------");
                     System.out.printf("%-20s %-15s %-15s %-10s %-20s %-20s%n",
                             "Registration No", "Manufacturer", "Model", "Fuel Type", "Chassis No", "Insurance No");
                     System.out.println("-----------------------------------------------------------------------------------------------");
@@ -206,10 +208,10 @@ public class admin {
                     break;
                 }
                 case "4": {
-                    System.out.println(BLUE+"Enter Vehicle id : ");
+                    System.out.print(BLUE+"Enter Vehicle id : ");
                     String id = sc.nextLine();
 
-                    System.out.println("Enter Driver id : "+RESET);
+                    System.out.print("Enter Driver id : "+RESET);
                     String did = sc.nextLine();
 
                     String checkVehicle = "SELECT vid FROM vehicle WHERE vid=?";
@@ -256,8 +258,8 @@ public class admin {
         System.out.println("3.View driver details");
         System.out.println("4.Back"+RESET);
         System.out.print(WHITE+"Enter Choice : "+RESET);
-        System.out.println();
         String dChoice = sc.nextLine();
+
         switch (dChoice) {
             case "1": {
                 String fname, lname, mobile, gender, lnumber;
@@ -334,7 +336,7 @@ public class admin {
 
 
                 while (true) {
-                    System.out.println(BLUE+"Enter Driver Gender (1:Male,2:Female): ");
+                    System.out.println(BLUE+"Enter Driver Gender (1:Male,2:Female) ");
                     System.out.print("Enter Choice : ");
                     String choice = sc.nextLine();
 
@@ -415,9 +417,11 @@ public class admin {
             }
             case "3": {
                 ResultSet rs = con.createStatement().executeQuery("SELECT * FROM Driver");
-                System.out.printf("%-5s %-15s %-15s %-15s %-10s %-5s\n",
-                        "ID", "First Name", "Last Name", "Mobile", "Gender", "Age");
+                System.out.println(CYAN+"-----------------------------Driver Details-------------------------------");
                 System.out.println("--------------------------------------------------------------------------");
+                System.out.printf(WHITE+"%-5s %-15s %-15s %-15s %-10s %-5s\n",
+                        "ID", "First Name", "Last Name", "Mobile", "Gender", "Age");
+                System.out.println(CYAN+"--------------------------------------------------------------------------");
                 while (rs.next()) {
                     String id = rs.getString(1);
                     String fname = rs.getString(2);
@@ -426,9 +430,10 @@ public class admin {
                     String gender = rs.getString(5);
                     int age = rs.getInt(6);
 
-                    System.out.printf("%-5s %-15s %-15s %-15s %-10s %-5d\n",
+                    System.out.printf(WHITE+"%-5s %-15s %-15s %-15s %-10s %-5d\n",
                             id, fname, lname, mobile, gender, age);
                 }
+                System.out.println(CYAN+"--------------------------------------------------------------------------");
                 Driver();
                 break;
             }
@@ -445,6 +450,7 @@ public class admin {
     }
 
     public static void viewreport() throws Exception {
+        System.out.println();
         File file = new File("invoice.txt");
         if (!file.exists()) {
             System.out.println("invoice.txt not found at: " + file.getAbsolutePath());
@@ -453,33 +459,36 @@ public class admin {
         BufferedReader br = new BufferedReader(new FileReader(file));
         String line;
 
-        System.out.println("---------------- Invoice Report ----------------");
+        System.out.println(CYAN+"---------------- Invoice Report ----------------");
         while ((line = br.readLine()) != null) {
-            System.out.println(line);
+            System.out.println(WHITE+line);
 
         }
-        System.out.println("-------------------------------------------------");
+        System.out.println(CYAN+"-------------------------------------------------");
         menu();
     }
 
     public static void manageDetails() throws Exception {
-        System.out.println("1.Add Admin");
+        System.out.println();
+        System.out.println(CYAN+"--------Manage Details--------");
+        System.out.println(BLUE+"1.Add Admin");
         System.out.println("2.Remove Admin");
         System.out.println("3.Update Password");
         System.out.println("4.Back");
+        System.out.print(WHITE+"Enter Choice : ");
         String choice = sc.nextLine();
         if (choice.equalsIgnoreCase("1")) {
             String username = "";
             String password = "";
             while (true) {
-                System.out.println("Enter Admin User Name : ");
+                System.out.println(BLUE+"Enter Admin User Name : ");
                 username = sc.nextLine();
                 System.out.println("Enter Admin Password : ");
                 password = sc.nextLine();
                 if (username.length() == 0 || password.length() == 0) {
-                    System.out.println("Username and Password cannot be empty");
+                    System.out.println(RED+"Username and Password cannot be empty");
                 } else if (password.length() < 8) {
-                    System.out.println("Password must be at least 8 characters");
+                    System.out.println(RED+"Password must be at least 8 characters");
                 } else {
                     break;
                 }
@@ -490,19 +499,19 @@ public class admin {
             ps.setString(2, password);
             int r = ps.executeUpdate();
             if (r > 0) {
-                System.out.println("Admin Added Successfully!");
+                System.out.println(GREEN+"Admin Added Successfully!");
             } else {
-                System.out.println("Admin Added Failed!");
+                System.out.println(RED+"Admin Added Failed!");
             }
             manageDetails();
         }
         if (choice.equalsIgnoreCase("2")) {
             String username = "";
             while (true) {
-                System.out.println("Enter Admin Id : ");
+                System.out.println(BLUE+"Enter Admin Id : ");
                 username = sc.nextLine();
                 if (username.length() == 0) {
-                    System.out.println("Username cannot be empty");
+                    System.out.println(RED+"Username cannot be empty");
                 } else {
                     break;
                 }
@@ -512,19 +521,19 @@ public class admin {
             ps.setString(1, username);
             int r = ps.executeUpdate();
             if (r > 0) {
-                System.out.println("Admin Deleted Successfully!");
+                System.out.println(GREEN+"Admin Deleted Successfully!");
             } else {
-                System.out.println("Admin Deleted Failed!");
+                System.out.println(RED+"Admin Deleted Failed!");
             }
             manageDetails();
         }
         if (choice.equalsIgnoreCase("3")) {
             String password = "";
             while (true) {
-                System.out.println("Enter Password : ");
+                System.out.println(BLUE+"Enter Password : ");
                 password = sc.nextLine();
                 if (password.length() == 0) {
-                    System.out.println("Password cannot be empty");
+                    System.out.println(RED+"Password cannot be empty");
                 } else {
                     break;
                 }
@@ -535,11 +544,11 @@ public class admin {
             ps.setString(2, userName);
             int r = ps.executeUpdate();
             if (r > 0) {
-                System.out.println("Admin  Password Updated Successfully!");
+                System.out.println(GREEN+"Admin Password Updated Successfully!");
             } else if (password.length() < 8) {
-                System.out.println("Password must be at least 8 characters");
+                System.out.println(RED+"Password must be at least 8 characters");
             } else {
-                System.out.println("Admin Password Updated Failed!");
+                System.out.println(RED+"Admin Password Updated Failed!");
             }
             manageDetails();
         }
@@ -553,15 +562,16 @@ public class admin {
 
     public static void manageDeliveries() throws Exception {
         System.out.println();
-        System.out.println("--------Manage Deliveries--------");
-        System.out.println("1.Assign a delivery");
+        System.out.println(CYAN+"--------Manage Deliveries--------");
+        System.out.println(BLUE+"1.Assign a delivery");
         System.out.println("2.View Pending deliveries");
         System.out.println("3.View all Deliveries");
         System.out.println("4.Back");
-        System.out.print("Enter Choice : ");
+        System.out.print(WHITE+"Enter Choice : ");
         String  dChoice = sc.nextLine();
         switch (dChoice) {
             case "1": {
+                System.out.println();
                 ResultSet rs = con.createStatement().executeQuery("Select * from booking");
                 CustomQueue cqN = new CustomQueue();
                 CustomQueue cqE = new CustomQueue();
@@ -577,14 +587,14 @@ public class admin {
                         cqE.enqueue(express);
                     }
                 }
-                System.out.println("--------Choose Delivery Type--------");
-                System.out.println("1.Choose a order from normal queue");
+                System.out.println(CYAN+"--------Choose Delivery Type--------");
+                System.out.println(BLUE+"1.Choose a order from normal queue");
                 System.out.println("2.Choose a order from express queue ");
-                System.out.print("Enter Choice");
+                System.out.print(WHITE+"Enter Choice");
                 String choice = sc.nextLine();
                 if (choice.equalsIgnoreCase("1")) {
                     if (cqN.isEmpty()) {
-                        System.out.println("There no pending normal deliveries left.");
+                        System.out.println(RED+"There no pending normal deliveries left.");
 
                     } else {
                         ds n = cqN.dequeue();
@@ -595,14 +605,14 @@ public class admin {
                         ps.setString(1, bid);
                         int r = ps.executeUpdate();
                         if (r > 0) {
-                            System.out.println("Booking Updated Successfully!");
+                            System.out.println(GREEN+"Booking Updated Successfully!");
                         } else {
-                            System.out.println("Booking Update Failed!");
+                            System.out.println(RED+"Booking Update Failed!");
                         }
                     }
                 } else if (choice.equalsIgnoreCase("2")) {
                     if (cqE.isEmpty()) {
-                        System.out.println("There no pending express deliveries left.");
+                        System.out.println(RED+"There no pending express deliveries left.");
 
                     } else {
                         ds n = cqE.dequeue();
@@ -613,19 +623,20 @@ public class admin {
                         ps.setString(1, bid);
                         int r = ps.executeUpdate();
                         if (r > 0) {
-                            System.out.println("Booking Updated Successfully!");
+                            System.out.println(GREEN+"Booking Updated Successfully!");
                         } else {
-                            System.out.println("Booking Updated Failed!");
+                            System.out.println(RED+"Booking Updated Failed!");
                         }
                     }
                 } else {
-                    System.out.println("Invalid choice.");
+                    System.out.println(RED+"Invalid choice.");
                     manageDeliveries();
                 }
                 manageDeliveries();
                 break;
             }
             case "2": {
+                System.out.println();
                 String view = "Select * from booking where status='pending'";
                 ResultSet rs = con.createStatement().executeQuery(view);
                 while (rs.next()) {
@@ -637,17 +648,18 @@ public class admin {
                     double amount = rs.getDouble("fare");
                     String date = rs.getString("date");
 
-                    System.out.printf("%-10s %-15s %-25s %-20s %-20s %-15s %-10.2f%n",
+                    System.out.printf(WHITE+"%-10s %-15s %-25s %-20s %-20s %-15s %-10.2f%n",
                             bid, date, email, pickup, destination, type, amount);
                 }
                 manageDeliveries();
                 break;
             }
             case "3": {
+                System.out.println();
                 String select = "Select * from booking";
                 ResultSet rs = con.createStatement().executeQuery(select);
 
-                System.out.printf("%-10s %-15s %-25s %-20s %-20s %-15s %-10s %-10s%n",
+                System.out.printf(WHITE+"%-10s %-15s %-25s %-20s %-20s %-15s %-10s %-10s%n",
                         "BID", "Date", "Email", "Pickup", "Destination", "Type", "Amount", "Status");
                 System.out.println("-------------------------------------------------------------------------------------------------------------------");
                 while (rs.next()) {
@@ -670,7 +682,7 @@ public class admin {
                 break;
             }
             default: {
-                System.out.println("Invalid choice.");
+                System.out.println(RED+"Invalid choice.");
                 manageDeliveries();
                 break;
             }
@@ -678,13 +690,16 @@ public class admin {
     }
 
     public static void viewCustomer() throws Exception {
-        System.out.println("--------View Customers--------");
-        System.out.println("1.View all customer by fare");
+        System.out.println();
+        System.out.println(CYAN+"--------View Customers--------");
+        System.out.println(BLUE+"1.View all customer by fare");
         System.out.println("2.View all customer alphabetically");
         System.out.println("3.Back");
+        System.out.print(WHITE+"Enter Choice : ");
         String choice = sc.nextLine();
         switch (choice) {
             case "1": {
+                System.out.println();
                 String select="SELECT  distinct u.firstName, u.lastName, u.mobilenumber, u.age, u.gender, u.email, b.fare,b.bookingid FROM user u JOIN booking b ON u.email = b.email;";
                 ResultSet rs = con.createStatement().executeQuery(select);
                 while (rs.next()) {
@@ -707,7 +722,7 @@ public class admin {
             }
 
             case "2":{
-
+                System.out.println();
                 String select="SELECT  distinct u.firstName, u.lastName, u.mobilenumber, u.age, u.gender, u.email, b.fare,b.bookingid FROM user u JOIN booking b ON u.email = b.email;";
                 ResultSet rs = con.createStatement().executeQuery(select);
                 while (rs.next()) {

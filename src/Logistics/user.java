@@ -61,6 +61,7 @@ public class user {
     }
 
     static void bookDelivery() throws Exception {
+        System.out.println();
         System.out.print(BLUE+"Enter PickUp Address : ");
         String pLocation = sc.nextLine();
         System.out.print("Enter Destination Address : ");
@@ -214,6 +215,7 @@ public class user {
     }
 
     static void viewBooking() throws Exception {
+        System.out.println();
         String query = "SELECT bookingid, date, email, senderName, recieverName, pickupCity, destinationCity, weigth, deliveryType, fare FROM booking WHERE email = ? ORDER BY date DESC";
         try (PreparedStatement ps = con.prepareStatement(query)) {
             ps.setString(1, email);
@@ -251,7 +253,7 @@ public class user {
     }
 
     static void cancelBooking() throws Exception {
-
+        System.out.println();
         System.out.print(BLUE+"Enter Booking ID to cancel: ");
         String bookingId = sc.nextLine();
         String deleteSql = "DELETE FROM booking WHERE bookingid = ? and status='pending' and email=?";
@@ -269,6 +271,7 @@ public class user {
     }
 
     static void trackBooking() throws Exception {
+        System.out.println();
         System.out.print(BLUE+"Enter Booking ID to track: ");
         String bookingId = sc.nextLine();
         String query = "SELECT bookingid, senderName, recieverName, status FROM booking WHERE bookingid = ? AND email = ?";
@@ -281,12 +284,12 @@ public class user {
             String senderName = rs.getString("senderName");
             String receiverName = rs.getString("recieverName");
             String status = rs.getString("status");
-            System.out.println("\n========= Booking Status =========");
-            System.out.printf("%-20s: %d\n", "Booking ID", id);
+            System.out.println(CYAN+"\n========= Booking Status =========");
+            System.out.printf(WHITE+"%-20s: %d\n", "Booking ID", id);
             System.out.printf("%-20s: %s\n", "Sender Name", senderName);
             System.out.printf("%-20s: %s\n", "Receiver Name", receiverName);
             System.out.printf("%-20s: %s\n", "Status", status);
-            System.out.println("=================================\n");
+            System.out.println(CYAN+"=================================\n");
         } else {
             System.out.println(RED+"Booking not found.");
         }
@@ -323,9 +326,9 @@ public class user {
         try {
             String fileName = "invoice.txt";
             PrintWriter writer = new PrintWriter(new FileWriter(fileName,true));
-
-            System.out.println(WHITE+"============ INVOICE ============");
-            writer.printf("%-25s: %s\n", "Date", date);
+            System.out.println();
+            System.out.println(CYAN+"============ INVOICE ============");
+            writer.printf(WHITE+"%-25s: %s\n", "Date", date);
             writer.printf("%-25s: %s\n", "Booking ID", bookingId);
             writer.printf("%-25s: %s\n", "Pickup Address", pLocation);
             writer.printf("%-25s: %s\n", "Destination Address", dLocation);
@@ -336,7 +339,7 @@ public class user {
             writer.printf("%-25s: %.2f km\n", "Estimated Distance", distance);
             writer.printf("%-25s: %s\n", "Delivery Type", dType);
             writer.printf("%-25s: ₹%.2f\n", "Fare", fare);
-            writer.println("=================================");
+            writer.println(CYAN+"=================================");
             writer.close();
         } catch (IOException e) {
             System.out.println(RED+"Error writing invoice: " + e.getMessage());
@@ -391,17 +394,18 @@ public class user {
                 double distanceInMeters = distance.getDouble("value");
                 return distanceInMeters / 1000.0;
             } else {
-                System.out.println("Error fetching distance: " + elements.getString("status"));
+                System.out.println(RED+"Error fetching distance: " + elements.getString("status"));
                 return -1;
             }
 
         } catch (Exception e) {
-            System.out.println("Error in getDistanceInKm: " + e.getMessage());
+            System.out.println(RED+"Error in getDistanceInKm: " + e.getMessage());
             return -1;
         }
     }
 
     public static void managePersonalDetails() throws Exception {
+        System.out.println();
         System.out.println(BLUE+"1.Update Password");
         System.out.println("2.Update Mobile Number");
         System.out.println("3.Back");
@@ -410,6 +414,7 @@ public class user {
         switch (choice) {
             case "1": {
                 while (true) {
+                    System.out.println();
                     System.out.println(BLUE+"Enter new Password");
                     String password = sc.nextLine();
                     System.out.println("Enter Confirm Password");
@@ -438,6 +443,7 @@ public class user {
             }
             case "2":{
                 long mobile=0;
+                System.out.println();
                 while (true) {
                     System.out.print(BLUE+"Enter Mobile number:");
                     try {
@@ -470,6 +476,7 @@ public class user {
                 break;
             }
             case "3":{
+                System.out.println();
                 userMenu(email);
                 break;
             }
